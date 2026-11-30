@@ -160,6 +160,14 @@
    "severity": "Low",
    "timeToFix": "Within the hour, fixed in v2",
    "when": "27 Nov 2026, published that day"
+  },
+  {
+   "team": "Sigil",
+   "product": null,
+   "reported": "A review Sigil asked for: a token cap read in the wrong decimals, contract recipients, identity moves",
+   "severity": "Low to Medium",
+   "timeToFix": "Within about two hours, before going live",
+   "when": "26 Nov 2026, published 28 Nov"
   }
  ]
 }

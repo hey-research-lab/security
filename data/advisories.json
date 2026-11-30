@@ -111,6 +111,10 @@
   {
    "project": "Cirrava",
    "repository": "cirrava/cirrava-xyz"
+  },
+  {
+   "project": "Sigil",
+   "repository": "SeierkDeveloper/Sigil"
   }
  ]
 }

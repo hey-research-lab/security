@@ -5,7 +5,7 @@ handled a report well. It is not an audit and not a statement that the code is s
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hall-dark.svg">
-  <img alt="Hall of fame, largest projects first: Sourcify, Ethernal, Hookr, Priors, QHooks, Gloam, LoomDesk, predict FWA, AgentCity, Stoa, NOUNY, Agraris, Purser, Agent402, 1Shot, Autonomo, x402fi, Fillmark, Rheilon and Cirrava, with what we reported and how fast each fixed it" src="assets/hall-light.svg" width="100%">
+  <img alt="Hall of fame, largest projects first: Sourcify, Ethernal, Hookr, Priors, QHooks, Gloam, LoomDesk, predict FWA, AgentCity, Stoa, NOUNY, Agraris, Purser, Agent402, 1Shot, Autonomo, x402fi, Fillmark, Rheilon, Cirrava and Sigil, with what we reported and how fast each fixed it" src="assets/hall-light.svg" width="100%">
 </picture>
 
 ## The credits, with links
@@ -32,6 +32,7 @@ handled a report well. It is not an audit and not a statement that the code is s
 | **Fillmark** | In router v3 the agent could choose the NAV at which units leaving a client account are booked, so it could charge a performance fee on a gain the client never had (Low). About $200 sat in the one live client account, the team's own | Within the hour (reported 26 Nov 2026): the reference agent and CLI book units the moment they leave (agent 0.6.1, then 0.6.2 on 27 Nov), since router v3 has no upgrade path; advisory published by the team on 27 Nov | [GHSA-667m](https://github.com/fillmarkagents/fillmark/security/advisories/GHSA-667m-mv54-j6fp) · [fix commit aac7acc](https://github.com/fillmarkagents/fillmark/commit/aac7acc) · [fix commit 58020ee](https://github.com/fillmarkagents/fillmark/commit/58020ee) |
 | **Rheilon** | Two advisories in RheilonAccount, from a review Rheilon asked for, published by the team: in an open crew a newcomer's money could be traded in the same second it arrived, with no cool-off, by whoever held the voting shares (Medium); and the cool-off started once and never started over when share weight left, so a proposal made ready inside one transaction ran 12 hours later with no exit window (Medium). About $10 was in the one live crew, the team's own | Within a day (reported 26 Nov 2026): fixed and deployed in v2 on 27 Nov; both advisories published by the team the same day | [GHSA-fq8r](https://github.com/rheilonfinance/rheilon-contracts/security/advisories/GHSA-fq8r-2cgq-j3gg) · [GHSA-3chj](https://github.com/rheilonfinance/rheilon-contracts/security/advisories/GHSA-3chj-vh32-38qv) · [fix commit 921cb5a](https://github.com/rheilonfinance/rheilon-contracts/commit/921cb5a) |
 | **Cirrava** | From a review Cirrava asked for: StockOracle never read the Stock Token's `oraclePaused()` flag, so an answer published while Robinhood processes a corporate action was used as Fresh for borrowing and liquidation (Low). The vault and every market were empty | Within the hour (27 Nov 2026), fixed in v2; advisory published by the team the same day | [GHSA-7hw7](https://github.com/cirrava/cirrava-xyz/security/advisories/GHSA-7hw7-pqjf-gcxx) · [fix commit 476434a](https://github.com/cirrava/cirrava-xyz/commit/476434a) |
+| **Sigil** | From a review Sigil asked for, published by the team as one advisory: a token row kept the form's default 18 decimals, so a "50 USDG" spending cap became 50 trillion USDG on chain (Medium); every listed contract or token was a recipient on chain, not only the recipients the vault showed (Low); and `transferIdentity` could name a new owner who never agreed (Low). Nothing was deployed when we read it | Within about two hours (reported 26 Nov 2026, fixed in commit e003ca3 the same day), before the contracts went live; advisory published by the team on 28 Nov | [GHSA-fqh9](https://github.com/SeierkDeveloper/Sigil/security/advisories/GHSA-fqh9-xcrq-cgpg) · [fix commit e003ca3](https://github.com/SeierkDeveloper/Sigil/commit/e003ca3) |
 
 
 ## The numbers so far
@@ -39,7 +40,7 @@ handled a report well. It is not an audit and not a statement that the code is s
 <!-- NUMBERS:START -->
 - 148 private security advisories filed on GitHub, across 74 projects. 49 accepted or published by their teams.
 - 278 pull requests to 220 other teams' repositories, 54 merged.
-- 20 teams in the hall of fame.
+- 21 teams in the hall of fame.
 
 Advisories counted by hand, last on 27 November 2026. Pull requests read from GitHub search every day.
 <!-- NUMBERS:END -->
