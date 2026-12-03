@@ -79,7 +79,7 @@ ${rows}
 
 // ---------------------------------------------------------------- the numbers
 
-/** Five tiles: advisories filed, accepted or published, pull requests sent, merged, teams in the hall of fame. */
+/** Five tiles: advisories filed (by state), published, pull requests sent, merged, teams in the hall of fame. */
 // A tile's sub-line wraps at its " · " joins, so a long list of names never runs past the card (about 26 mono characters).
 const subLines = (text, max = 26, maxLines = 5) => {
   const lines = [];
@@ -104,9 +104,17 @@ export function numbers({ advisories, pulls, hallCount }, theme) {
   let shown = a.acceptedOrPublished.named.length;
   while (shown > 0 && subLines(namedList(shown).join(' · '), 26, Infinity).length > 5) shown--;
   const named = namedList(shown);
+  // The advisories we filed, by their state on GitHub: counts only, never a name for one that is not public.
+  const st = a.states;
+  const ours = st.published - st.publishedOpenedByTeams;
   const tiles = [
-    { value: a.filed.advisories, label: `private security advisories filed on GitHub, across ${n(a.filed.projects)} projects` },
-    { value: a.acceptedOrPublished.total, label: 'accepted or published by their teams', bar: [a.acceptedOrPublished.total, a.filed.advisories], sub: named.join(' · '), lit: true },
+    {
+      value: a.filed.advisories,
+      label: `private advisories filed on GitHub, across ${n(a.filed.projects)} projects`,
+      segments: [[ours, 'lit'], [st.acceptedNotPublished, 'outline'], [st.triage, 'faint'], [st.closed + st.notReachable, 'line']],
+      sub: [`${n(ours)} published · ${n(st.acceptedNotPublished)} accepted`, `${n(st.triage)} in triage`, `${n(st.closed)} closed · ${n(st.notReachable)} unreachable`],
+    },
+    { value: st.published, label: 'published by their teams, with our credit', bar: [st.published, a.filed.advisories + st.publishedOpenedByTeams], sub: named.join(' · '), lit: true },
     { value: pulls.sent, label: `pull requests to ${n(pulls.repositories)} other teams’ repositories` },
     { value: pulls.merged, label: 'of those merged by their teams', bar: [pulls.merged, pulls.sent], lit: true },
     { value: hallCount, label: 'teams in the hall of fame, each fixed what we reported' },
@@ -114,7 +122,22 @@ export function numbers({ advisories, pulls, hallCount }, theme) {
   const w = 1200, h = 292, gap = 14, tw = (w - 48 - gap * (tiles.length - 1)) / tiles.length;
   const body = tiles.map((tile, i) => {
     const x = 24 + i * (tw + gap);
-    const bar = tile.bar
+    const segW = tw - 36;
+    const segTotal = tile.segments ? tile.segments.reduce((sum, [v]) => sum + v, 0) : 0;
+    let segX = x + 18;
+    const segs = tile.segments
+      ? `${tile.segments.map(([v, kind]) => {
+        const sw = segTotal ? (segW * v) / segTotal : 0;
+        const at = segX;
+        segX += sw;
+        if (!sw) return '';
+        const fill = kind === 'lit' ? t.lime : kind === 'outline' ? t.limeSoft : kind === 'faint' ? t.faint : t.line;
+        return `<rect x="${at.toFixed(1)}" y="168" width="${Math.max(sw - 1, 1).toFixed(1)}" height="6" fill="${fill}"${kind === 'outline' ? ` stroke="${t.lime}" stroke-width="1"` : ''}/>`;
+      }).join('')}${tile.sub.map((line, k) => `<text x="${x + 18}" y="${190 + k * 15}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(line)}</text>`).join('')}`
+      : '';
+    const bar = tile.segments
+      ? segs
+      : tile.bar
       ? `<rect x="${x + 18}" y="168" width="${(tw - 36).toFixed(1)}" height="6" rx="3" fill="${t.line}"/><rect class="g" style="animation-delay:${(0.2 + i * 0.15).toFixed(2)}s" x="${x + 18}" y="168" width="${(((tw - 36) * tile.bar[0]) / tile.bar[1]).toFixed(1)}" height="6" rx="3" fill="${t.lime}"/>${subLines(tile.sub ?? `${n(tile.bar[0])} of ${n(tile.bar[1])}`).map((line, k, all) => `<text x="${x + 18}" y="${all.length > 4 ? 184 + k * 13 : all.length > 1 ? 190 + k * 15 : 194}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(line)}</text>`).join('')}`
       : '';
     return `<g><rect x="${x.toFixed(1)}" y="24" width="${tw.toFixed(1)}" height="${h - 72}" rx="10" fill="${t.panel}" stroke="${t.line}"/>
@@ -123,11 +146,11 @@ ${textLines(wrap(tile.label, 25), { x: (x + 18).toFixed(1), y: 106, step: 18, si
 ${bar}</g>`;
   }).join('\n');
   const asOf = new Date(`${a.asOf}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`${a.filed.advisories} private security advisories filed on GitHub across ${a.filed.projects} projects, ${a.acceptedOrPublished.total} accepted or published; ${pulls.sent} pull requests to ${pulls.repositories} other teams' repositories, ${pulls.merged} merged; ${hallCount} teams in the hall of fame`)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(`${a.filed.advisories} private security advisories filed on GitHub across ${a.filed.projects} projects: ${st.published} published by their teams with our credit, ${st.acceptedNotPublished} accepted and awaiting publication, ${st.triage} in triage, ${st.closed} closed, ${st.notReachable} no longer reachable; ${pulls.sent} pull requests to ${pulls.repositories} other teams' repositories, ${pulls.merged} merged; ${hallCount} teams in the hall of fame`)}">
 <style>.g{transform-box:fill-box;transform-origin:left;animation:grow 1.2s ease-out both}@keyframes grow{from{transform:scaleX(0)}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
 ${body}
-<text x="24" y="${h - 18}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(`Advisories as of ${asOf}, counted by hand · pull requests from GitHub search, refreshed daily`)}</text>
+<text x="24" y="${h - 18}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(`Advisory states read from GitHub on ${asOf} · pull requests from GitHub search, refreshed daily`)}</text>
 </svg>
 `;
 }

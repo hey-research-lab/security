@@ -26,6 +26,13 @@ const hallOfFame = readFileSync('HALL_OF_FAME.md', 'utf8');
   if (named.reduce((sum, p) => sum + p.count, 0) + a.acceptedOrPublished.unnamed !== a.acceptedOrPublished.total) throw new Error('data/advisories.json: the named counts and the unnamed count must add up to the total');
   if (a.acceptedOrPublished.total > a.filed.advisories) throw new Error('data/advisories.json: more accepted than filed');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.asOf)) throw new Error('data/advisories.json: asOf must be YYYY-MM-DD');
+  // Every advisory by its state on GitHub (2026-12-03): the ones we filed add up to the filed count, and the published
+  // ones (ours and those a team opened and credited us on) plus the accepted ones add up to "accepted or published".
+  const st = a.states;
+  if (![st.published, st.publishedOpenedByTeams, st.acceptedNotPublished, st.triage, st.closed, st.notReachable].every(isCount)) throw new Error('data/advisories.json: every state count must be a whole number');
+  if (st.published - st.publishedOpenedByTeams + st.acceptedNotPublished + st.triage + st.closed + st.notReachable !== a.filed.advisories) throw new Error('data/advisories.json: the states of the advisories we filed must add up to the filed count');
+  if (st.published + st.acceptedNotPublished !== a.acceptedOrPublished.total) throw new Error('data/advisories.json: published plus accepted must equal accepted or published');
+  if (named.reduce((sum, p) => sum + p.count, 0) !== st.published) throw new Error('data/advisories.json: name published advisories only; accepted ones stay unnamed');
   // A project is named only when it is already public in the hall of fame.
   for (const p of named) if (!hallOfFame.includes(`**${p.project}**`)) throw new Error(`data/advisories.json names ${p.project}, which HALL_OF_FAME.md does not list: count it as unnamed`);
   for (const r of a.publishedReadFrom ?? []) if (!hallOfFame.includes(`**${r.project}**`) || !/^[\w.-]+\/[\w.-]+$/.test(r.repository)) throw new Error(`data/advisories.json reads ${r.repository} for ${r.project}: name a hall of fame team and owner/repo`);
@@ -78,14 +85,15 @@ for (const theme of ['light', 'dark']) {
 // ---------------------------------------------------------------- the numbers in HALL_OF_FAME.md
 const asOf = new Date(`${advisories.asOf}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const lines = [
-  `- ${n(advisories.filed.advisories)} private security advisories filed on GitHub, across ${n(advisories.filed.projects)} projects. ${n(advisories.acceptedOrPublished.total)} accepted or published by their teams.`,
+  `- ${n(advisories.filed.advisories)} private security advisories filed on GitHub, across ${n(advisories.filed.projects)} projects.`,
+  `- ${n(advisories.states.published)} published by their teams with our credit (${n(advisories.states.publishedOpenedByTeams)} of them opened by the team itself), ${n(advisories.states.acceptedNotPublished)} accepted and awaiting publication, ${n(advisories.states.triage)} still in triage, ${n(advisories.states.closed)} closed by the team and ${n(advisories.states.notReachable)} no longer reachable (the repository was removed or made private). We name an advisory only once its team has published it.`,
   `- ${n(pulls.sent)} pull requests to ${n(pulls.repositories)} other teams' repositories, ${n(pulls.merged)} merged.`,
   `- ${n(teams.length)} teams in the hall of fame.`,
   '',
-  `Advisories counted by hand, last on ${asOf}. Pull requests read from GitHub search every day.`,
+  `Advisory states read from GitHub and kept by hand, last on ${asOf}. Pull requests read from GitHub search every day.`,
 ];
 const re = /(<!-- NUMBERS:START -->)[\s\S]*?(<!-- NUMBERS:END -->)/;
 if (!re.test(hallOfFame)) throw new Error('HALL_OF_FAME.md has no NUMBERS markers');
 // A function replacer, so a `$` in the text stays text.
 writeFileSync('HALL_OF_FAME.md', hallOfFame.replace(re, (_whole, start, end) => `${start}\n${lines.join('\n')}\n${end}`));
-console.log(`advisories=${advisories.filed.advisories} accepted=${advisories.acceptedOrPublished.total} prs=${pulls.sent} repos=${pulls.repositories} merged=${pulls.merged} teams=${teams.length}${offline ? ' (offline)' : ''}`);
+console.log(`advisories=${advisories.filed.advisories} published=${advisories.states.published} accepted=${advisories.states.acceptedNotPublished} triage=${advisories.states.triage} closed=${advisories.states.closed} prs=${pulls.sent} repos=${pulls.repositories} merged=${pulls.merged} teams=${teams.length}${offline ? ' (offline)' : ''}`);

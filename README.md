@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  We read the open-source code of projects building on Robinhood Chain, Base and Ethereum, and of the wallets, SDKs and agent tools they<br>
+  We read the open-source code of projects building on Robinhood Chain, Base, Ethereum and other chains, and of the wallets, SDKs and agent tools they<br>
   depend on. When we find a security problem, we report it to the team privately, give them time to fix it, and credit<br>
   them when it ships. This page is how we do that, how to ask us for a review, what we ask in return and when we speak<br>
   publicly. It applies to every project the same way, whatever its size.
@@ -101,7 +101,7 @@ If we see a problem being exploited in the wild, we may shorten these steps to w
 <a href="HALL_OF_FAME.md">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hall-dark.svg">
-    <img alt="Hall of fame, largest projects first: Sourcify, Ethernal, Hookr, Priors, QHooks, Gloam, LoomDesk, predict FWA, AgentCity, Stoa, NOUNY, Agraris, Purser, Agent402, 1Shot, Autonomo, x402fi, Fillmark, Rheilon, Cirrava and Sigil, with what we reported and how fast each fixed it" src="assets/hall-light.svg" width="100%">
+    <img alt="Hall of fame, largest projects first: Sourcify, Ethernal, Hookr, Priors, QHooks, Gloam, LoomDesk, predict FWA, AgentCity, Stoa, NOUNY, Agraris, Purser, Agent402, 1Shot, Autonomo, x402fi, Fillmark, Rheilon, Cirrava, Sigil and Elyora, with what we reported and how fast each fixed it" src="assets/hall-light.svg" width="100%">
   </picture>
 </a>
 
