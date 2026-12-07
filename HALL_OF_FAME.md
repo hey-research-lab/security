@@ -43,7 +43,7 @@ handled a report well. It is not an audit and not a statement that the code is s
 <!-- NUMBERS:START -->
 - 161 private security advisories filed on GitHub, across 80 projects.
 - 47 published by their teams with our credit (5 of them opened by the team itself), 4 accepted and awaiting publication, 103 still in triage, 6 closed by the team and 6 no longer reachable (the repository was removed or made private). We name an advisory only once its team has published it.
-- 278 pull requests to 220 other teams' repositories, 55 merged.
+- 278 pull requests to 220 other teams' repositories, 57 merged.
 - 24 teams in the hall of fame.
 
 Advisory states read from GitHub and kept by hand, last on 7 December 2026. Pull requests read from GitHub search every day.
