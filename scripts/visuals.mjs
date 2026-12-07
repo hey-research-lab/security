@@ -57,7 +57,7 @@ export function hero(theme) {
     return `<text x="${px + 44}" y="${y + 4}" text-anchor="end" font-family="${MONO}" font-size="11" fill="${t.faint}">${i + 41}</text><rect x="${x}" y="${y - 4}" width="${width.toFixed(1)}" height="8" rx="4" fill="${lit ? t.lime : t.faint}" opacity="${lit ? 1 : 0.75}"/>`;
   }).join('');
   const foundY = py + 52 + found * rowH;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="HEY Research Lab security: get your code read before someone else does. Free, private-first security reviews for open-source projects on Robinhood Chain, Base and Ethereum.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="HEY Research Lab security: get your code read before someone else does. Private-first security reviews for open-source projects on any chain.">
 <style>.scan{animation:scan 7s ease-in-out infinite}@keyframes scan{0%{transform:translateY(-${found * rowH}px);opacity:0}12%{opacity:1}60%,100%{transform:translateY(0);opacity:1}}.tag{animation:tag 7s ease-out infinite}@keyframes tag{0%,55%{opacity:0}70%,100%{opacity:1}}.cur{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
 ${mark(56, 44, 34, theme)}
@@ -65,7 +65,7 @@ ${mark(56, 44, 34, theme)}
 <text x="56" y="122" font-family="${MONO}" font-size="14" letter-spacing="3" fill="${t.lime}">SECURITY IN THE OPEN<tspan class="cur"> ▌</tspan></text>
 <text x="56" y="182" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">Get your code read</text>
 <text x="56" y="236" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.6" fill="${t.ink}">before <tspan fill="${t.lime}">someone else does.</tspan></text>
-<text x="56" y="282" font-family="${FONT}" font-size="19" fill="${t.sec}">Free security reviews for open code on <tspan fill="${t.lime}" font-weight="600">Robinhood Chain</tspan>, <tspan fill="${t.base}" font-weight="600">Base</tspan> and Ethereum.</text>
+<text x="56" y="282" font-family="${FONT}" font-size="19" fill="${t.sec}">Security reviews for open code on <tspan fill="${t.lime}" font-weight="600">any chain</tspan>.</text>
 <text x="56" y="308" font-family="${FONT}" font-size="19" fill="${t.sec}">Reported privately first. Published with credit once it is fixed.</text>
 <rect x="${px}" y="${py}" width="${pw}" height="${h - 2 * py}" rx="12" fill="${t.panel}" stroke="${t.line}"/>
 <circle cx="${px + 22}" cy="${py + 22}" r="4" fill="${t.faint}"/><circle cx="${px + 36}" cy="${py + 22}" r="4" fill="${t.faint}"/><circle cx="${px + 50}" cy="${py + 22}" r="4" fill="${t.faint}"/>

@@ -13,14 +13,14 @@
 </p>
 
 <p align="center">
-  We read the open-source code of projects building on Robinhood Chain, Base, Ethereum and other chains, and of the wallets, SDKs and agent tools they<br>
+  We read the open-source code of projects building on any chain, and of the wallets, SDKs and agent tools they<br>
   depend on. When we find a security problem, we report it to the team privately, give them time to fix it, and credit<br>
-  them when it ships. This page is how we do that, how to ask us for a review, what we ask in return and when we speak<br>
+  them when it ships. This page is how we do that, how our reviews work, what we ask in return and when we speak<br>
   publicly. It applies to every project the same way, whatever its size.
 </p>
 
 <p align="center">
-  <a href="#ask-for-a-review">Ask for a review</a> ·
+  <a href="#reviews">Reviews</a> ·
   <a href="#how-disclosure-works">How disclosure works</a> ·
   <a href="#timeline">Timeline</a> ·
   <a href="#what-we-never-do">What we never do</a> ·
@@ -35,25 +35,25 @@
   <img alt="Security work in numbers: private advisories filed and accepted, pull requests sent and merged, teams in the hall of fame" src="assets/numbers-light.svg" width="100%">
 </picture>
 
-## Ask for a review
+## Reviews
 
-Teams can ask us to read their code before someone else does. Stoa, AgentCity, NOUNY, Ostra and Plankton are among the
-teams that have asked. This is how a requested review works today:
+HEY Security Review reads the code of projects on any chain. Stoa, AgentCity, NOUNY, Ostra and Plankton are among the
+teams whose code we have reviewed. This is how a review works:
 
 1. **Public code.** We review code anyone can read: a public repository, or contracts verified on an explorer.
-2. **A pinned commit.** You tell us the repository, the commit and the contracts in scope (and the deployed addresses,
-   if any). We review exactly that commit, so every finding points at a line that does not move.
-3. **A public post that the review is under way.** You say on your own channel that HEY Research Lab is reviewing it,
-   and what is in scope. Readers then know a review is running, and that results come later.
-4. **Findings go to you privately first, each with a test.** Each finding comes with a test that reproduces it on a
-   local fork, through GitHub private vulnerability reporting or the channel you name. Nothing is published until you
-   have fixed it and chosen to publish.
-5. **Free, for now.** We do not charge for reviews and take no tokens for them.
+2. **A pinned commit.** The repository, the commit and the contracts in scope (and the deployed addresses, if any) are
+   fixed before we start. We review exactly that commit, so every finding points at a line that does not move.
+3. **A public post that the review is under way.** The team says on its own channel that HEY Research Lab is reviewing
+   it, and what is in scope. Readers then know a review is running, and that results come later.
+4. **Findings go to the team privately first, each with a test.** Each finding comes with a test that reproduces it on
+   a local fork, through GitHub private vulnerability reporting or the channel the team names. Nothing is published
+   until the team has fixed it and chosen to publish.
+5. **Free until 15 December 2026.** After that, HEY Security Review is a paid service for projects on any chain. Each
+   week HEY still picks one or two projects for a free, one-time review. We take no tokens for a review.
 6. **A review, not an audit.** It is one careful read by an independent team, with tests for what we find. It does not
-   certify the code as safe, and you should not describe it as an audit.
+   certify the code as safe, and no one should describe it as an audit.
 
-To ask, write to hi@heyresearch.xyz with a subject starting "Security", or message
-[x.com/HeyResearch](https://x.com/HeyResearch), with the repository and the commit.
+HEY picks the projects for the free weekly reviews. There is no form, and we are not taking new review requests now.
 
 ## How disclosure works
 
@@ -85,7 +85,8 @@ If we see a problem being exploited in the wild, we may shorten these steps to w
 - **Touch live systems.** We never send a transaction, touch user funds or test against live systems. We read source
   code and on-chain state, and we reproduce on local forks only.
 - **Publish an exploit early.** No exploit code or step-by-step details before a fix ships.
-- **Ask for money.** Our reviews are free.
+- **Make a report depend on payment.** A finding we report goes to the team whether or not anyone pays. A bounty is
+  the team's own programme, never a condition.
 - **Mix it with our research.** A report never changes how HEY ranks or scores a project. Security reports are kept
   apart from HEY's research.
 
@@ -120,8 +121,6 @@ Reviews we have written up in full, published once the fixes shipped:
 | **X** | [x.com/HeyResearch](https://x.com/HeyResearch) |
 | **Email** | hi@heyresearch.xyz |
 | **Your repository** | Turn on [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) and we report there. |
-
-Open source on Robinhood Chain, Base or Ethereum? Send us the repo and the commit, and we will read it too.
 
 <p align="center"><sub>The pictures on this page are redrawn every day by <a href="scripts/refresh.mjs">scripts/refresh.mjs</a>: the advisory counts are kept by hand in
 <a href="data/advisories.json">data/advisories.json</a>, the pull requests are read from GitHub search. The text, data and pictures here are CC BY 4.0 (<a href="LICENSE">LICENSE</a>). Community-run by HEY Research Lab ·
