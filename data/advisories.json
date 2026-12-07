@@ -1,20 +1,20 @@
 {
  "about": "Private security advisories HEY Research Lab filed on GitHub. Counts per state only for anything not yet public: no project, finding, file or severity of an unpublished advisory is ever kept here. acceptedOrPublished.named counts only advisories the team has published, per project, and a project is named only when it is already public in HALL_OF_FAME.md; accepted-but-unpublished ones are in unnamed. states counts every advisory by its state on GitHub, read from GitHub on asOf: published includes the ones a team opened itself and credited us on; the rest are ones we filed. Kept by hand. publishedReadFrom lists the public repositories whose published advisories crediting hey-research-lab are read live from GitHub (github.com/hey-research-lab draws them).",
- "asOf": "2026-12-03",
+ "asOf": "2026-12-07",
  "filed": {
-  "advisories": 157,
-  "projects": 79
+  "advisories": 161,
+  "projects": 80
  },
  "states": {
-  "published": 45,
+  "published": 47,
   "publishedOpenedByTeams": 5,
-  "acceptedNotPublished": 5,
-  "triage": 100,
+  "acceptedNotPublished": 4,
+  "triage": 103,
   "closed": 6,
   "notReachable": 6
  },
  "acceptedOrPublished": {
-  "total": 50,
+  "total": 51,
   "named": [
    {
     "project": "Priors",
@@ -71,9 +71,17 @@
    {
     "project": "Elyora",
     "count": 1
+   },
+   {
+    "project": "Ocean Protocol",
+    "count": 1
+   },
+   {
+    "project": "Furtive",
+    "count": 1
    }
   ],
-  "unnamed": 5
+  "unnamed": 4
  },
  "publishedReadFrom": [
   {
@@ -131,6 +139,14 @@
   {
    "project": "Elyora",
    "repository": "elyora-liquidity/elyora-hook"
+  },
+  {
+   "project": "Ocean Protocol",
+   "repository": "oceanprotocol/ocean-node"
+  },
+  {
+   "project": "Furtive",
+   "repository": "furtiveapp/furtive-protocol"
   }
  ]
 }

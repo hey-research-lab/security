@@ -18,6 +18,14 @@
    "when": "24 Nov 2026, published 24 Nov"
   },
   {
+   "team": "Ocean Protocol",
+   "product": "ocean-node",
+   "reported": "Admin command signatures covered only the address, nonce and command, so a relayed collectFees could be re-pointed",
+   "severity": "Medium",
+   "timeToFix": "Patched in 6.0.0, per the team's advisory",
+   "when": "15 Nov 2026, published 6 Dec"
+  },
+  {
    "team": "Hookr",
    "product": "hookr-contracts",
    "reported": "Two published: drop timing in first-release time shares, and the launch wallet cap counted per contract",
@@ -176,6 +184,14 @@
    "severity": "Medium",
    "timeToFix": "Within a day, fixed in v2 and re-tested",
    "when": "30 Nov 2026, published 1 Dec"
+  },
+  {
+   "team": "Furtive",
+   "product": null,
+   "reported": "A review Furtive asked for: a stop-loss could be filled before its price was reached, plus four Lows",
+   "severity": "Low to Medium",
+   "timeToFix": "Within a day, on a new testnet vault",
+   "when": "3 Dec 2026, published 4 Dec"
   }
  ]
 }
