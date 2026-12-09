@@ -2,6 +2,14 @@
  "about": "The teams in HALL_OF_FAME.md, in its order: the largest projects first. The short lines the hall of fame picture draws; HALL_OF_FAME.md keeps the links.",
  "teams": [
   {
+   "team": "Paradigm",
+   "product": "Centaur, iron-proxy",
+   "reported": "Two Highs: Centaur sent its Slack bot token to any URL a file named, and iron-proxy's SQL guard could be bypassed",
+   "severity": "High",
+   "timeToFix": "The same day",
+   "when": "19 Nov 2026"
+  },
+  {
    "team": "Sourcify",
    "product": null,
    "reported": "Three published: code execution on the verification server, and two false Exact Matches for code that differs",
@@ -24,6 +32,14 @@
    "severity": "Medium",
    "timeToFix": "Patched in 6.0.0, per the team's advisory",
    "when": "15 Nov 2026, published 6 Dec"
+  },
+  {
+   "team": "Taho",
+   "product": "Taho wallet",
+   "reported": "A new wallet's recovery phrase was saved to disk in clear text, and stayed there after Taho cleared it",
+   "severity": "Medium",
+   "timeToFix": "Within a day (v0.67.2)",
+   "when": "24 Nov 2026, published 7 Dec"
   },
   {
    "team": "Hookr",
