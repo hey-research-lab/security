@@ -42,6 +42,14 @@
    "when": "24 Nov 2026, published 7 Dec"
   },
   {
+   "team": "ApeWorX",
+   "product": "ape",
+   "reported": "A pypi: contract dependency could write through a tar hard link to any file the user owns",
+   "severity": "High",
+   "timeToFix": "Patched in eth-ape 0.8.56, with our fix",
+   "when": "23 Nov 2026, published 12 Dec"
+  },
+  {
    "team": "Hookr",
    "product": "hookr-contracts",
    "reported": "Two published: drop timing in first-release time shares, and the launch wallet cap counted per contract",
@@ -208,6 +216,14 @@
    "severity": "Low to Medium",
    "timeToFix": "Within a day, on a new testnet vault",
    "when": "3 Dec 2026, published 4 Dec"
+  },
+  {
+   "team": "Mortise",
+   "product": null,
+   "reported": "Two Lows: a first-lock vault counted as a locked guardian, and a recovery that could never be applied",
+   "severity": "Low",
+   "timeToFix": "Within a day, re-tested by us",
+   "when": "11 Dec 2026, published 12 Dec"
   }
  ]
 }
