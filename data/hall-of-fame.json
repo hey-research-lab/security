@@ -10,6 +10,14 @@
    "when": "19 Nov 2026"
   },
   {
+   "team": "Starknet",
+   "product": "starknet.js",
+   "reported": "SNIP-12 accepted type names the spec forbids, so a signed order could verify with its amounts swapped",
+   "severity": "High",
+   "timeToFix": "Fixed in starknet.js 11.14.1, re-tested by us",
+   "when": "30 Nov 2026, published 15 Dec"
+  },
+  {
    "team": "Sourcify",
    "product": null,
    "reported": "Three published: code execution on the verification server, and two false Exact Matches for code that differs",
