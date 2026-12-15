@@ -232,6 +232,14 @@
    "severity": "Low",
    "timeToFix": "Within a day, re-tested by us",
    "when": "11 Dec 2026, published 12 Dec"
+  },
+  {
+   "team": "Magic Money",
+   "product": "desktop wallet",
+   "reported": "Any website in the wallet's built-in browser could call every wallet handler and send funds with the unlocked seed",
+   "severity": "Critical",
+   "timeToFix": "Same day, fixed in v0.11.4 and re-tested by us",
+   "when": "11 Dec 2026, published 13 Dec"
   }
  ]
 }

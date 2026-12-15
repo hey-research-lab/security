@@ -5,7 +5,7 @@ handled a report well. It is not an audit and not a statement that the code is s
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hall-dark.svg">
-  <img alt="Hall of fame, largest projects first: Paradigm, Starknet, Sourcify, Ethernal, Ocean Protocol, Taho, ApeWorX, Hookr, Priors, QHooks, Gloam, LoomDesk, predict FWA, AgentCity, Stoa, NOUNY, Agraris, Purser, Agent402, 1Shot, Autonomo, x402fi, Fillmark, Rheilon, Cirrava, Sigil, Elyora, Furtive and Mortise, with what we reported and how fast each fixed it" src="assets/hall-light.svg" width="100%">
+  <img alt="Hall of fame, largest projects first: Paradigm, Starknet, Sourcify, Ethernal, Ocean Protocol, Taho, ApeWorX, Hookr, Priors, QHooks, Gloam, LoomDesk, predict FWA, AgentCity, Stoa, NOUNY, Agraris, Purser, Agent402, 1Shot, Autonomo, x402fi, Fillmark, Rheilon, Cirrava, Sigil, Elyora, Furtive, Mortise and Magic Money, with what we reported and how fast each fixed it" src="assets/hall-light.svg" width="100%">
 </picture>
 
 ## The credits, with links
@@ -41,15 +41,16 @@ handled a report well. It is not an audit and not a statement that the code is s
 | **Elyora** | Two accounting errors in how the Elyora contracts read the amount Uniswap v4 returns from `modifyLiquidity`, which includes the fees a position has earned: a one-coin deposit into ElyoraStakes, live on Elysium, got the vault's own swap fee back at the stakers' cost; and placing an order in ElyoraHook, not yet deployed, could fail or take an open epoch's fees from the orders already in it (Medium) | Within a day (reported 30 Nov 2026, fixed in v2, commit 1406248, and re-tested on a local fork on 1 Dec); advisory published by the team on 1 Dec | [GHSA-h542](https://github.com/elyora-liquidity/elyora-hook/security/advisories/GHSA-h542-v2v4-r3fj) · [fix commit 1406248](https://github.com/elyora-liquidity/elyora-hook/commit/1406248bb79ed941dea8e400c3c74998a9cd181c) |
 | **Furtive** | From a review Furtive asked for, published by the team as one advisory: a stop-loss order could be filled before its price was reached (Medium), plus four Lows and notes. The contracts were on Robinhood Chain's testnet | Within a day (reported 3 Dec 2026; fixes in commit 6a19813 the same day and a new testnet vault, which we checked on 4 Dec); advisory published by the team on 4 Dec | [GHSA-g4jw](https://github.com/furtiveapp/furtive-protocol/security/advisories/GHSA-g4jw-jmwq-7fm8) · [fix commit 6a19813](https://github.com/furtiveapp/furtive-protocol/commit/6a19813b9d693d5025d906c8f2137a3f228c21ea) |
 | **Mortise** | Two advisories in Mortise's post-quantum vault for agents on Robinhood Chain, published by the team: MortiseQuantumCheckV2 counted a vault under the first lock as a locked guardian, though that vault's agents could reach Lock v2 (Low); and a recovery that keeps a post-quantum key was approved, ran its whole delay and could never be applied (Low) | Within a day (reported 11 Dec 2026; a second MortiseQuantumCheckV2 instance in commit 842d700 and SDK and MCP server 0.7.2, which we re-tested on 12 Dec); both advisories published by the team on 12 Dec | [GHSA-mwjf](https://github.com/mortiseagentvault/mortise/security/advisories/GHSA-mwjf-q7mj-v92q) · [GHSA-jwv6](https://github.com/mortiseagentvault/mortise/security/advisories/GHSA-jwv6-mg4g-rf4m) |
+| **Magic Money** (desktop wallet) | One advisory in the Magic Money desktop wallet, published by the team: the built-in browser's dApp preload let a page make any call to the wallet, so any website opened in it could call every wallet handler and send funds with the unlocked seed (Critical) | Same day (reported 11 Dec 2026; v0.11.4 the same day, which we re-tested from source); advisory published by the team on 13 Dec | [GHSA-55rg](https://github.com/M2AF/Magic-Money-Wallet/security/advisories/GHSA-55rg-9gfh-j52m) |
 
 
 ## The numbers so far
 
 <!-- NUMBERS:START -->
-- 172 private security advisories filed on GitHub, across 85 projects.
-- 52 published by their teams with our credit (6 of them opened by the team itself), 6 accepted and awaiting publication, 102 still in triage, 6 closed by the team and 12 no longer reachable (the repository was removed or made private). We name an advisory only once its team has published it.
+- 175 private security advisories filed on GitHub, across 87 projects.
+- 53 published by their teams with our credit (6 of them opened by the team itself), 6 accepted and awaiting publication, 104 still in triage, 6 closed by the team and 12 no longer reachable (the repository was removed or made private). We name an advisory only once its team has published it.
 - 282 pull requests to 220 other teams' repositories, 58 merged.
-- 29 teams in the hall of fame.
+- 30 teams in the hall of fame.
 
 Advisory states read from GitHub and kept by hand, last on 16 December 2026. Pull requests read from GitHub search every day.
 <!-- NUMBERS:END -->
