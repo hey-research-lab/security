@@ -20,7 +20,14 @@
 </p>
 
 <p align="center">
+  <b>HEY Security Review is now a paid service.</b> Free review requests closed on 15 December 2026.<br>
+  Pay in $HEY and we can start now, at 25% off. From 1 January 2027 you can also pay in USDC on Base or USDG on<br>
+  Robinhood Chain at <a href="https://heyresearch.xyz/security">heyresearch.xyz/security</a>. See <a href="#prices">prices</a>.
+</p>
+
+<p align="center">
   <a href="#reviews">Reviews</a> ·
+  <a href="#prices">Prices</a> ·
   <a href="#how-disclosure-works">How disclosure works</a> ·
   <a href="#timeline">Timeline</a> ·
   <a href="#what-we-never-do">What we never do</a> ·
@@ -37,8 +44,9 @@
 
 ## Reviews
 
-HEY Security Review reads the code of projects on any chain. Stoa, AgentCity, NOUNY, Ostra and Plankton are among the
-teams whose code we have reviewed. This is how a review works:
+HEY Security Review reads the code of projects on any chain, and of the wallets, SDKs and agent tools they depend on.
+Paradigm, Starknet, Sourcify, Ethernal, Ocean Protocol, Taho and ApeWorX are among the teams that fixed what we found,
+with 23 more in the [hall of fame](HALL_OF_FAME.md). This is how a review works:
 
 1. **Public code.** We review code anyone can read: a public repository, or contracts verified on an explorer.
 2. **A pinned commit.** The repository, the commit and the contracts in scope (and the deployed addresses, if any) are
@@ -48,12 +56,33 @@ teams whose code we have reviewed. This is how a review works:
 4. **Findings go to the team privately first, each with a test.** Each finding comes with a test that reproduces it on
    a local fork, through GitHub private vulnerability reporting or the channel the team names. Nothing is published
    until the team has fixed it and chosen to publish.
-5. **Free until 15 December 2026.** After that, HEY Security Review is a paid service for projects on any chain. Each
-   week HEY still picks one or two projects for a free, one-time review. We take no tokens for a review.
+5. **A paid service, with one retest included.** Free review requests closed on 15 December 2026. A review is now paid,
+   for projects on any chain, and includes one retest of your fixes. Prices are [below](#prices).
 6. **A review, not an audit.** It is one careful read by an independent team, with tests for what we find. It does not
    certify the code as safe, and no one should describe it as an audit.
 
-HEY picks the projects for the free weekly reviews. There is no form, and we are not taking new review requests now.
+Each week HEY still picks one project for a free, one-time review. We choose it ourselves, so there is no form for it.
+
+## Prices
+
+| Review | What it covers | Price | Paid in $HEY (25% off) |
+|---|---|---|---|
+| **Diff review** | A change to code we already reviewed: a new version, a set of fixes, an upgrade | $250 | $187.50 |
+| **Review S** | A small codebase: a few contracts or one service | $800 | $600 |
+| **Review M** | A full product: contracts, a backend or an SDK of moderate size | $2,000 | $1,500 |
+| **Review L** | A large or multi-part codebase, quoted after a first read | from $4,000 | from $3,000 |
+
+- **One retest of your fixes is included.** An extra retest is $200.
+- **Paying in $HEY, from today.** Until 1 January 2027 this is done by hand: send us your repository on
+  [X](https://x.com/HeyResearch) or by email. If we take it, we quote the $HEY amount at that day's price. You pay, and
+  we start. The discount comes from paying in $HEY. Holding $HEY takes nothing off.
+- **From 1 January 2027** you can request, pay and track a review at
+  [heyresearch.xyz/security](https://heyresearch.xyz/security), in USDC on Base or USDG on Robinhood Chain.
+- **Every payment in public.** Each payment HEY receives through HEY Pay is listed at
+  [heyresearch.xyz/security/revenue](https://heyresearch.xyz/security/revenue) with its transaction, next to the
+  addresses we are paid at.
+- **Not sure which size you are?** Send the repository anyway and we will tell you.
+- We never take a project's own token as payment for a review.
 
 ## How disclosure works
 
@@ -86,7 +115,10 @@ If we see a problem being exploited in the wild, we may shorten these steps to w
   code and on-chain state, and we reproduce on local forks only.
 - **Publish an exploit early.** No exploit code or step-by-step details before a fix ships.
 - **Make a report depend on payment.** A finding we report goes to the team whether or not anyone pays. A bounty is
-  the team's own programme, never a condition.
+  the team's own programme, never a condition. A paid review gets the same report: we never soften a finding or leave
+  one out for a customer.
+- **Sell a ranking.** Paying for a review changes nothing HEY says about your project. No status, badge, score or
+  position on HEY moves because a team paid us.
 - **Mix it with our research.** A report never changes how HEY ranks or scores a project. Security reports are kept
   apart from HEY's research.
 
@@ -120,6 +152,7 @@ Reviews we have written up in full, published once the fixes shipped:
 | --- | --- |
 | **X** | [x.com/HeyResearch](https://x.com/HeyResearch) |
 | **Email** | hi@heyresearch.xyz |
+| **Ask for a review** | Send your repository to [x.com/HeyResearch](https://x.com/HeyResearch) or hi@heyresearch.xyz. Prices: [above](#prices). |
 | **Your repository** | Turn on [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) and we report there. |
 
 <p align="center"><sub>The pictures on this page are redrawn every day by <a href="scripts/refresh.mjs">scripts/refresh.mjs</a>: the advisory counts are kept by hand in

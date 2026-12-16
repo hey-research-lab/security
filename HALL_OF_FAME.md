@@ -55,4 +55,4 @@ handled a report well. It is not an audit and not a statement that the code is s
 Advisory states read from GitHub and kept by hand, last on 16 December 2026. Pull requests read from GitHub search every day.
 <!-- NUMBERS:END -->
 
-Your team can be next: see the [disclosure policy](README.md).
+Your team can be next: see the [disclosure policy](README.md), and the [prices](README.md#prices) to ask for a review.
