@@ -73,9 +73,8 @@ Each week HEY still picks one project for a free, one-time review. We choose it 
 | **Review L** | A large or multi-part codebase, quoted after a first read | from $4,000 | from $3,000 |
 
 - **One retest of your fixes is included.** An extra retest is $200.
-- **Paying in $HEY, from today.** Until 1 January 2027 this is done by hand: send us your repository on
-  [X](https://x.com/HeyResearch) or by email. If we take it, we quote the $HEY amount at that day's price. You pay, and
-  we start. The discount comes from paying in $HEY. Holding $HEY takes nothing off.
+- **Paying in $HEY, from today**, by hand: the steps are [below](#paying-in-hey). The discount comes from paying in $HEY.
+  Holding $HEY takes nothing off.
 - **From 1 January 2027** you can request, pay and track a review at
   [heyresearch.xyz/security](https://heyresearch.xyz/security), in USDC on Base or USDG on Robinhood Chain.
 - **Every payment in public.** Each payment HEY receives through HEY Pay is listed at
@@ -83,6 +82,29 @@ Each week HEY still picks one project for a free, one-time review. We choose it 
   addresses we are paid at.
 - **Not sure which size you are?** Send the repository anyway and we will tell you.
 - We never take a project's own token as payment for a review.
+
+### Paying in $HEY
+
+1. **Send us your repository** on [X](https://x.com/HeyResearch) or at hi@heyresearch.xyz. We read it and tell you the
+   size.
+2. **We quote the $HEY amount** at that day's price, if we take the review.
+3. **Get $HEY on Robinhood Chain** from its launch page on
+   [Pons](https://ponsfamily.com/launchpad/0xB33eb16782776b4D738c0Fd643577cb0284Db610). The official contract is
+   `0xB33eb16782776b4D738c0Fd643577cb0284Db610`
+   ([explorer](https://robinhoodchain.blockscout.com/token/0xB33eb16782776b4D738c0Fd643577cb0284Db610)). Check the
+   contract before you swap: any other token called HEY is not ours.
+4. **Send the quoted amount on Robinhood Chain** (chain ID 4663) to HEY's payment address:
+
+   ```
+   0x2DC397FAfAE4495756238CE5aE74D8a7945Ce73E
+   ```
+
+   ([explorer](https://robinhoodchain.blockscout.com/address/0x2DC397FAfAE4495756238CE5aE74D8a7945Ce73E)). It is the
+   same address listed on [heyresearch.xyz/security/revenue](https://heyresearch.xyz/security/revenue).
+5. **Send us the transaction hash.** We check it on chain and start.
+
+Send $HEY only after we have quoted you, and only on Robinhood Chain. We will never ask you to pay to any other
+address, and we never send a payment address by DM that differs from the one on this page.
 
 ## How disclosure works
 
