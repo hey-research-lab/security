@@ -58,6 +58,12 @@ Commits on the main branch after `007d04b` are not covered by this review.
 | N-1 | Low (3.7), conditional | The Raeto Pay rail served a read before its payment capture was confirmed | Fixed (`84ce44a` and later) |
 | R-1 | Low (3.7, CWE-754) | Income read: two lookups still treated a node error as an empty answer (found in the first retest) | Fixed in `007d04b` |
 
+There is no F-2 in the table. Our first reading had one: the transfer data sold for 2 USDG at `/x402/transfer-read` is
+also served free at `/contract-changes`. The second reading confirmed the fact, and the author's commit `0bf1fa3` says
+the free read is intended. A choice the author made on purpose is not a flaw, so we withdrew F-2 before the report was
+signed and did not reuse its number. (Disposition added 21 Dec 2026, after a reader asked in
+[issue #1](https://github.com/hey-research-lab/security/issues/1).)
+
 ### F-1 Medium: script injection on the /buy checkout page
 
 **What it was.** The checkout page took the name of the read to buy from its link and wrote it into the page's own script
