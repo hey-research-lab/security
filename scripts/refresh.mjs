@@ -21,7 +21,7 @@ const hallOfFame = readFileSync('HALL_OF_FAME.md', 'utf8');
 {
   const a = advisories;
   const named = a.acceptedOrPublished.named;
-  const counts = [a.filed.advisories, a.filed.projects, a.acceptedOrPublished.total, a.acceptedOrPublished.unnamed, ...named.map((p) => p.count)];
+  const counts = [a.filed.advisories, a.filed.projects, a.acceptedOrPublished.total, a.acceptedOrPublished.unnamed, a.elsewhere.moreThan, ...named.map((p) => p.count)];
   if (!counts.every(isCount)) throw new Error('data/advisories.json: every count must be a whole number');
   if (named.reduce((sum, p) => sum + p.count, 0) + a.acceptedOrPublished.unnamed !== a.acceptedOrPublished.total) throw new Error('data/advisories.json: the named counts and the unnamed count must add up to the total');
   if (a.acceptedOrPublished.total > a.filed.advisories) throw new Error('data/advisories.json: more accepted than filed');
@@ -87,10 +87,11 @@ const asOf = new Date(`${advisories.asOf}T00:00:00Z`).toLocaleDateString('en-GB'
 const lines = [
   `- ${n(advisories.filed.advisories)} private security advisories filed on GitHub, across ${n(advisories.filed.projects)} projects.`,
   `- ${n(advisories.states.published)} published by their teams with our credit (${n(advisories.states.publishedOpenedByTeams)} of them opened by the team itself), ${n(advisories.states.acceptedNotPublished)} accepted and awaiting publication, ${n(advisories.states.triage)} still in triage, ${n(advisories.states.closed)} closed by the team and ${n(advisories.states.notReachable)} no longer reachable (the repository was removed or made private). We name an advisory only once its team has published it.`,
+  `- More than ${n(advisories.elsewhere.moreThan)} other reports sent by e-mail, direct message or through a bounty programme, counted from our own records.`,
   `- ${n(pulls.sent)} pull requests to ${n(pulls.repositories)} other teams' repositories, ${n(pulls.merged)} merged.`,
   `- ${n(teams.length)} teams in the hall of fame.`,
   '',
-  `Advisory states read from GitHub and kept by hand, last on ${asOf}. Pull requests read from GitHub search every day.`,
+  `Advisory states read from GitHub and kept by hand, last on ${asOf}. A project is one GitHub owner, however many of its repositories we reported to. Pull requests read from GitHub search every day.`,
 ];
 const re = /(<!-- NUMBERS:START -->)[\s\S]*?(<!-- NUMBERS:END -->)/;
 if (!re.test(hallOfFame)) throw new Error('HALL_OF_FAME.md has no NUMBERS markers');

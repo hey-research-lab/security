@@ -150,7 +150,7 @@ ${bar}</g>`;
 <style>.g{transform-box:fill-box;transform-origin:left;animation:grow 1.2s ease-out both}@keyframes grow{from{transform:scaleX(0)}}${REDUCED}</style>
 <rect width="${w}" height="${h}" rx="14" fill="${t.bg}"/>
 ${body}
-<text x="24" y="${h - 18}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(`Advisory states read from GitHub on ${asOf} · pull requests from GitHub search, refreshed daily`)}</text>
+<text x="24" y="${h - 18}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(`Advisory states read from GitHub on ${asOf} · more than ${n(a.elsewhere.moreThan)} other reports by e-mail, DM or bounty programme · pull requests refreshed daily`)}</text>
 </svg>
 `;
 }
