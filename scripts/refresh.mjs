@@ -1,5 +1,6 @@
 // Redraws this repository's pictures and the numbers in HALL_OF_FAME.md.
-// The advisory counts and the hall of fame are kept by hand in data/; the pull request counts are read from GitHub's
+// The advisory counts in data/ are read from GitHub once a day with HEY's own account, which alone can see the private
+// ones; the hall of fame is kept by hand; the pull request counts are read from GitHub's
 // search API (pull requests hey-research-lab opened in repositories it does not own) and written to
 // data/pull-requests.json. No dependency; Node 22.
 //   GITHUB_TOKEN=... node scripts/refresh.mjs     read GitHub, then draw
@@ -32,7 +33,8 @@ const hallOfFame = readFileSync('HALL_OF_FAME.md', 'utf8');
   if (![st.published, st.publishedOpenedByTeams, st.acceptedNotPublished, st.triage, st.closed, st.notReachable].every(isCount)) throw new Error('data/advisories.json: every state count must be a whole number');
   if (st.published - st.publishedOpenedByTeams + st.acceptedNotPublished + st.triage + st.closed + st.notReachable !== a.filed.advisories) throw new Error('data/advisories.json: the states of the advisories we filed must add up to the filed count');
   if (st.published + st.acceptedNotPublished !== a.acceptedOrPublished.total) throw new Error('data/advisories.json: published plus accepted must equal accepted or published');
-  if (named.reduce((sum, p) => sum + p.count, 0) !== st.published) throw new Error('data/advisories.json: name published advisories only; accepted ones stay unnamed');
+  // Fewer named than published means a team published one before HALL_OF_FAME.md lists it: counted, not named yet.
+  if (named.reduce((sum, p) => sum + p.count, 0) > st.published) throw new Error('data/advisories.json: name published advisories only; accepted ones stay unnamed');
   // A project is named only when it is already public in the hall of fame.
   for (const p of named) if (!hallOfFame.includes(`**${p.project}**`)) throw new Error(`data/advisories.json names ${p.project}, which HALL_OF_FAME.md does not list: count it as unnamed`);
   for (const r of a.publishedReadFrom ?? []) if (!hallOfFame.includes(`**${r.project}**`) || !/^[\w.-]+\/[\w.-]+$/.test(r.repository)) throw new Error(`data/advisories.json reads ${r.repository} for ${r.project}: name a hall of fame team and owner/repo`);
@@ -91,7 +93,7 @@ const lines = [
   `- ${n(pulls.sent)} pull requests to ${n(pulls.repositories)} other teams' repositories, ${n(pulls.merged)} merged.`,
   `- ${n(teams.length)} teams in the hall of fame.`,
   '',
-  `Advisory states read from GitHub and kept by hand, last on ${asOf}. A project is one GitHub owner, however many of its repositories we reported to. Pull requests read from GitHub search every day.`,
+  `Advisory states read from GitHub once a day, last on ${asOf}. A project is one GitHub owner, however many of its repositories we reported to. Pull requests read from GitHub search every day.`,
 ];
 const re = /(<!-- NUMBERS:START -->)[\s\S]*?(<!-- NUMBERS:END -->)/;
 if (!re.test(hallOfFame)) throw new Error('HALL_OF_FAME.md has no NUMBERS markers');

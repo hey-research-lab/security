@@ -53,7 +53,7 @@ handled a report well. It is not an audit and not a statement that the code is s
 - 281 pull requests to 220 other teams' repositories, 58 merged.
 - 30 teams in the hall of fame.
 
-Advisory states read from GitHub and kept by hand, last on 26 December 2026. A project is one GitHub owner, however many of its repositories we reported to. Pull requests read from GitHub search every day.
+Advisory states read from GitHub once a day, last on 26 December 2026. A project is one GitHub owner, however many of its repositories we reported to. Pull requests read from GitHub search every day.
 <!-- NUMBERS:END -->
 
 Your team can be next: see the [disclosure policy](README.md), and the [prices](README.md#prices) to ask for a review.

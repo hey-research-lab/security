@@ -1,5 +1,5 @@
 # Redraws the pictures once a day and refreshes the pull request counts from GitHub search.
-# Public sources only; the advisory counts are kept by hand in data/advisories.json.
+# Public sources only; the advisory counts in data/advisories.json are read once a day with HEY's own account.
 name: Refresh pictures
 
 on:

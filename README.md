@@ -177,6 +177,6 @@ Reviews we have written up in full, published once the fixes shipped:
 | **Ask for a review** | Send your repository to [x.com/HeyResearch](https://x.com/HeyResearch) or hi@heyresearch.xyz. Prices: [above](#prices). |
 | **Your repository** | Turn on [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) and we report there. |
 
-<p align="center"><sub>The pictures on this page are redrawn every day by <a href="scripts/refresh.mjs">scripts/refresh.mjs</a>: the advisory counts are kept by hand in
+<p align="center"><sub>The pictures on this page are redrawn every day by <a href="scripts/refresh.mjs">scripts/refresh.mjs</a>: the advisory counts are read once a day into
 <a href="data/advisories.json">data/advisories.json</a>, the pull requests are read from GitHub search. The text, data and pictures here are CC BY 4.0 (<a href="LICENSE">LICENSE</a>). Community-run by HEY Research Lab ·
 not affiliated with or endorsed by Robinhood · not investment advice.</sub></p>
