@@ -60,6 +60,10 @@
     "count": 2
    },
    {
+    "project": "Mortise",
+    "count": 2
+   },
+   {
     "project": "Fillmark",
     "count": 1
    },
@@ -86,10 +90,6 @@
    {
     "project": "Taho",
     "count": 1
-   },
-   {
-    "project": "Mortise",
-    "count": 2
    },
    {
     "project": "ApeWorX",
