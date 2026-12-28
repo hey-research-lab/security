@@ -119,7 +119,7 @@ export function numbers({ advisories, pulls, hallCount }, theme) {
     { value: pulls.merged, label: 'of those merged by their teams', bar: [pulls.merged, pulls.sent], lit: true },
     { value: hallCount, label: 'teams in the hall of fame, each fixed what we reported' },
   ];
-  const w = 1200, h = 292, gap = 14, tw = (w - 48 - gap * (tiles.length - 1)) / tiles.length;
+  const w = 1200, h = 300, gap = 14, tw = (w - 48 - gap * (tiles.length - 1)) / tiles.length;
   const body = tiles.map((tile, i) => {
     const x = 24 + i * (tw + gap);
     const segW = tw - 36;
@@ -138,7 +138,7 @@ export function numbers({ advisories, pulls, hallCount }, theme) {
     const bar = tile.segments
       ? segs
       : tile.bar
-      ? `<rect x="${x + 18}" y="168" width="${(tw - 36).toFixed(1)}" height="6" rx="3" fill="${t.line}"/><rect class="g" style="animation-delay:${(0.2 + i * 0.15).toFixed(2)}s" x="${x + 18}" y="168" width="${(((tw - 36) * tile.bar[0]) / tile.bar[1]).toFixed(1)}" height="6" rx="3" fill="${t.lime}"/>${subLines(tile.sub ?? `${n(tile.bar[0])} of ${n(tile.bar[1])}`).map((line, k, all) => `<text x="${x + 18}" y="${all.length > 4 ? 184 + k * 13 : all.length > 1 ? 190 + k * 15 : 194}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(line)}</text>`).join('')}`
+      ? `<rect x="${x + 18}" y="168" width="${(tw - 36).toFixed(1)}" height="6" rx="3" fill="${t.line}"/><rect class="g" style="animation-delay:${(0.2 + i * 0.15).toFixed(2)}s" x="${x + 18}" y="168" width="${(((tw - 36) * tile.bar[0]) / tile.bar[1]).toFixed(1)}" height="6" rx="3" fill="${t.lime}"/>${subLines(tile.sub ?? `${n(tile.bar[0])} of ${n(tile.bar[1])}`).map((line, k, all) => `<text x="${x + 18}" y="${all.length > 4 ? 191 + k * 13 : all.length > 1 ? 190 + k * 15 : 194}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(line)}</text>`).join('')}`
       : '';
     return `<g><rect x="${x.toFixed(1)}" y="24" width="${tw.toFixed(1)}" height="${h - 72}" rx="10" fill="${t.panel}" stroke="${t.line}"/>
 <text x="${(x + 18).toFixed(1)}" y="78" font-family="${FONT}" font-size="38" font-weight="700" letter-spacing="-1" fill="${tile.lit ? t.lime : t.ink}">${esc(n(tile.value))}</text>
@@ -217,7 +217,7 @@ export function hall(teams, theme) {
   const t = THEMES[theme];
   const w = 1200, top = 128, rowH = 88;
   const h = top + teams.length * rowH + 50;
-  const col = { rank: 40, team: 92, what: 340, sev: 800, time: 930 };
+  const col = { rank: 40, team: 92, what: 340, sev: 796, time: 944 };
   const rows = teams.map((team, i) => {
     const y = top + i * rowH;
     const what = wrap(team.reported, 58).slice(0, 2);
@@ -233,7 +233,7 @@ ${textLines(what, { x: col.what, y: y + (what.length === 1 ? 44 : 33), step: 21,
 ${textLines(sev, { x: col.sev, y: y + (sev.length === 1 ? 44 : 36), step: 17, size: 13, family: MONO, fill: t.sec })}
 <circle class="p" style="animation-delay:-${(i * 0.7).toFixed(1)}s" cx="${col.time - 14}" cy="${y + 28}" r="4" fill="${t.lime}"/>
 ${textLines(time, { x: col.time, y: y + 33, step: 19, size: 15, weight: 600, fill: t.ink })}
-<text x="${col.time}" y="${y + 33 + time.length * 19}" font-family="${MONO}" font-size="12" fill="${t.sec}">${esc(team.when)}</text>
+<text x="${col.time}" y="${y + 33 + time.length * 19}" font-family="${MONO}" font-size="${team.when.length > 31 ? 10.5 : 12}" fill="${t.sec}">${esc(team.when)}</text>
 </g>`;
   }).join('\n');
   const head = (x, label) => `<text x="${x}" y="${top - 14}" font-family="${MONO}" font-size="12" letter-spacing="1.5" fill="${t.sec}">${label}</text>`;
