@@ -1,9 +1,9 @@
 {
  "about": "Private security advisories HEY Research Lab filed on GitHub. Counts per state only for anything not yet public: no project, finding, file or severity of an unpublished advisory is ever kept here. acceptedOrPublished.named counts only advisories the team has published, per project, and a project is named only when it is already public in HALL_OF_FAME.md; accepted-but-unpublished ones are in unnamed. states counts every advisory by its state on GitHub, read from GitHub on asOf: published includes the ones a team opened itself and credited us on; the rest are ones we filed. Read once a day with HEY's own account, which alone can see the private ones. elsewhere.moreThan is kept by hand: a rounded-down count of the reports we sent outside GitHub (e-mail, direct message, bounty programmes), from our own records: no team is named and none is counted twice with a GitHub advisory. publishedReadFrom lists the public repositories whose published advisories crediting hey-research-lab are read live from GitHub (github.com/hey-research-lab draws them).",
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "filed": {
-  "advisories": 327,
-  "projects": 163
+  "advisories": 334,
+  "projects": 167
  },
  "elsewhere": {
   "moreThan": 160
@@ -12,8 +12,8 @@
   "published": 56,
   "publishedOpenedByTeams": 6,
   "acceptedNotPublished": 9,
-  "triage": 232,
-  "closed": 21,
+  "triage": 238,
+  "closed": 22,
   "notReachable": 15
  },
  "acceptedOrPublished": {
